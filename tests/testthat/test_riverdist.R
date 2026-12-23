@@ -332,6 +332,16 @@ test_that("trimriver",{
   expect_true(is.na(Gulk.trim$mouth$mouth.seg))
   expect_equal(length(Koyukuk0a$lines),11)
   expect_equal(dim(Koyukuk0a$connections),c(11,11))
+  data(Kenai1)
+  expect_silent(Kenai1.trim0 <- suppressMessages(trimriver(trim=integer(),rivers=Kenai1)))
+  expect_equal(Kenai1.trim0$lines,Kenai1$lines)
+  expect_equal(Kenai1.trim0$connections,Kenai1$connections)
+  expect_equal(Kenai1.trim0$lengths,Kenai1$lengths)
+  expect_equal(Kenai1.trim0$names,Kenai1$names)
+  expect_equal(Kenai1.trim0$mouth,Kenai1$mouth)
+  expect_equal(Kenai1.trim0,suppressMessages(trimriver(rivers=Kenai1)))
+  expect_silent(expect_error(trimriver(trimto=integer(),rivers=Kenai1),
+                             "Error - resulting river network has no remaining line segments"))
 })
 
 x <- c(174185, 172304, 173803, 176013)

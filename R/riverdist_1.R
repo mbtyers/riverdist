@@ -745,12 +745,14 @@ trimriver <- function(trim=NULL,trimto=NULL,rivers) {
   if(!is.null(trim) & !is.null(trimto)) {
     stop("Error - cannot use both trim and trimto arguments")
   }
-  if(!is.null(trim)) {
+  if(length(trim)>0) {
     if(max(trim,na.rm=T)>length(rivers$lines) | min(trim,na.rm=T)<1) stop("Invalid segment numbers specified.")
     segs <- segs[-trim]
   }
   if(!is.null(trimto)) {
-    if(max(trimto,na.rm=T)>length(rivers$lines) | min(trimto,na.rm=T)<1) stop("Invalid segment numbers specified.")
+    if(length(trimto)>0) {
+      if(max(trimto,na.rm=T)>length(rivers$lines) | min(trimto,na.rm=T)<1) stop("Invalid segment numbers specified.")
+    }
     segs <- segs[trimto]
   }
   trimmed.rivers <- rivers
